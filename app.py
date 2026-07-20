@@ -6,6 +6,18 @@ import numpy as np
 from PIL import Image
 from tensorflow.keras.preprocessing import image
 from tensorflow.keras.models import load_model
+import os
+import gdown
+from tensorflow.keras.models import load_model
+
+MODEL_PATH = "mask_final.keras"
+FILE_ID = "186G_aPuf_yTq64fpkFJDADLf-gsA67_R"
+
+if not os.path.exists(MODEL_PATH):
+    url = f"https://drive.google.com/uc?id={FILE_ID}"
+    gdown.download(url, MODEL_PATH, quiet=False)
+
+model = load_model(MODEL_PATH)
 
 
 st.title("Face Mask Detection")
